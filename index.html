@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gloushers: everything for your event, in one place. Coming soon</title>
+<meta name="description" content="Gloushers connects people planning events with the vendors who make them happen: venues, caterers, bouncing castles, MCs and 90+ more services. Coming soon, starting in Uganda.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF8F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1018" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://gloushers.com/">
+<link rel="icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gloushers">
+<meta property="og:url" content="https://gloushers.com/">
+<meta property="og:title" content="Gloushers: everything for your event, in one place">
+<meta property="og:description" content="Venues, caterers, bouncing castles, MCs and 90+ more services. Coming soon, starting in Uganda.">
+<meta property="og:image" content="https://gloushers.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Gloushers: the welcome page at gloushers.com until the real site opens (27 Dec 2026). One page, nothing from other websites:
+   our two fonts are beside it, and the icons are inside it. Its look and words are the home page's (home-v7.html). */
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Linden Hill";src:url(fonts/linden-hill-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{color-scheme:light dark;--page:#FFF8F1;--ink:#24161F;--head:#2E1A2B;--muted:#6E5C69;--card:#fff;--line:rgba(93,59,88,.13);--plum:#5D3B58;--link:#5D3B58;--teal:#237482;--kicker:#B8401F;--shadow:0 14px 34px -14px rgba(46,26,43,.24);--twig:#D9C9D5}
+@media (prefers-color-scheme:dark){:root{--page:#1A1018;--ink:#F1E6EE;--head:#FBF3F9;--muted:#C2B2BE;--card:#251722;--line:rgba(255,255,255,.12);--link:#DDB9D6;--teal:#5FC6D3;--kicker:#FF9478;--shadow:0 14px 34px -14px rgba(0,0,0,.6);--twig:#5A4454}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Jost,system-ui,sans-serif;font-size:17px;line-height:1.55;background:var(--page);color:var(--ink);overflow-x:hidden}
+a{color:inherit}
+svg{display:block}
+.ic{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+em{font-family:"Linden Hill",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0}
+:focus-visible{outline:3px solid #FFC94D;outline-offset:3px;border-radius:8px}
+
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;padding-bottom:18px;position:relative;z-index:2}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--link)}
+.logo svg{width:14px;height:38px;fill:#3DA4B3}
+.top-link{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:600;color:var(--link);text-decoration:none}
+.top-link:hover{border-color:currentColor}
+
+.hero{position:relative;text-align:center;padding:34px 0 64px;overflow:clip}
+.hero .wrap{position:relative;z-index:1}
+.soon{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--link)}
+.soon i{width:9px;height:9px;border-radius:50%;background:#FF7A59}
+h1{max-width:15ch;margin:22px auto 18px;font-size:clamp(42px,8.2vw,82px);line-height:1.02;letter-spacing:-.035em;font-weight:800;color:var(--head);text-wrap:balance}
+h1 em{color:var(--teal);font-size:1.08em;white-space:nowrap}
+.lead{max-width:37em;margin:0 auto;font-size:clamp(18px,2vw,20px);color:var(--muted);text-wrap:balance}
+.lead b{color:var(--ink);font-weight:600}
+.kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:820px;margin:32px auto 0;list-style:none}
+.kinds li{display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:16px;font-weight:500}
+.kinds span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--b);color:var(--f)}
+.kinds .ic{width:17px;height:17px}
+.bal{position:absolute;transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+
+.what{padding:0 0 64px;text-align:center}
+.what p{max-width:39em;margin:16px auto 0;font-size:clamp(17.5px,1.8vw,19px);color:var(--muted);text-wrap:pretty}
+.what p+p{margin-top:12px;color:var(--ink);font-weight:500}
+.what b{color:var(--ink);font-weight:600}
+/* A category, and a few of the ones inside it, hanging from it like a small family tree. */
+.inside{padding:0 0 64px;text-align:center}
+.inside p{max-width:34em;margin:12px auto 26px;font-size:clamp(17.5px,1.8vw,19px);color:var(--muted);text-wrap:balance}
+.trees{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;text-align:left}
+.trees>li{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px 22px}
+.trees h3{display:flex;align-items:center;gap:11px;font-size:19px;line-height:1.2;font-weight:700;color:var(--head)}
+.trees h3 span{width:46px;height:46px;flex-shrink:0;border-radius:15px;display:grid;place-items:center;background:var(--b);color:var(--f)}
+.trees ul{list-style:none;padding:8px 0 0 22px}
+.trees ul li{position:relative;display:flex;align-items:center;gap:9px;min-height:40px;padding:5px 0 5px 22px;font-size:16.5px;line-height:1.25;font-weight:500}
+.trees ul li::before{content:"";position:absolute;left:0;top:-8px;width:15px;height:calc(50% + 8px);border:solid var(--twig);border-width:0 0 2px 2px;border-bottom-left-radius:10px}
+.trees ul li:not(:last-child)::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--twig)}
+.trees i{width:28px;height:28px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:var(--b);color:var(--f)}
+.trees i .ic{width:15px;height:15px}
+.trees .more{color:var(--muted);font-weight:400}
+.how{padding:0 0 64px}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08;letter-spacing:-.03em;font-weight:800;color:var(--head);text-wrap:balance}
+h2 em{color:var(--teal);font-size:1.07em}
+.how h2{text-align:center;margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.steps span{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--b);color:var(--f);margin-bottom:14px}
+.steps h3{font-size:20px;font-weight:700;color:var(--head)}
+.steps p{color:var(--muted);margin-top:3px}
+
+.vendors{scroll-margin-top:20px;padding-bottom:72px}
+.vcard{position:relative;overflow:hidden;border-radius:34px;padding:46px 48px;color:#2E1A2B;background:linear-gradient(125deg,#FFE08A 0%,#FFC94D 55%,#FFB040 100%)}
+.vcard>div{position:relative;z-index:1;max-width:600px}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7A2D12;margin-bottom:8px}
+.vcard h2{color:#2E1A2B}
+.vcard h2 em{color:#5D3B58;white-space:nowrap}
+.vcard ul{list-style:none;margin:16px 0 22px;display:grid;gap:8px}
+.vcard li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.vcard li .ic{margin-top:4px;stroke-width:2.6}
+.act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:#5D3B58;color:#fff;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:0 12px 24px -12px rgba(46,26,43,.7)}
+.btn:hover{background:#3F2540}
+.copy{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 6px;border:0;background:none;color:#2E1A2B;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;text-align:left}
+.small{margin-top:14px;font-size:15.5px;text-wrap:balance}
+.vb{width:74px;height:204px;right:64px;top:34px;fill:#FF7A59}
+.vb2{width:52px;height:144px;right:150px;top:96px;fill:#fff;animation-delay:-3s}
+
+footer{background:#21121F;color:#E6DAE3;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer .logo{color:#fff;font-size:22px}
+footer p{max-width:44em;font-size:16px}
+.b1{width:64px;height:176px;left:5%;top:70px;fill:#FF7A59}
+.b2{width:44px;height:122px;left:13%;top:214px;fill:#FFC94D;animation-delay:-2s}
+.b3{width:70px;height:194px;right:5%;top:52px;fill:#3DA4B3;animation-delay:-4s}
+.b4{width:46px;height:128px;right:14%;top:226px;fill:#B596B0;animation-delay:-5.5s}
+@media (max-width:1000px){.b2,.b4{display:none}.b1{left:-14px;top:6px;width:46px;height:128px}.b3{right:-12px;top:10px;width:50px;height:138px}}
+@media (max-width:1000px){.trees{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .hero{padding:22px 0 50px}
+  .steps{grid-template-columns:1fr;gap:12px}
+  .steps li{display:grid;grid-template-columns:46px 1fr;gap:2px 16px;padding:18px}
+  .steps span{grid-row:span 2;margin:0}
+  .vcard{padding:30px 24px 32px;border-radius:28px}
+  .vb,.vb2{display:none}
+  .btn{width:100%}
+  .kinds li{font-size:15.5px}
+  .trees{gap:10px}
+  .trees>li{padding:15px 10px 14px 13px;border-radius:20px}
+  .trees h3{font-size:17px;gap:9px}
+  .trees h3 span{width:38px;height:38px;border-radius:13px}
+  .trees ul{padding-left:18px}
+  .trees ul li{padding-left:19px;font-size:15.5px;min-height:38px}
+  .trees ul li::before{width:13px}
+  .trees i{display:none}
+}
+@media (max-width:360px){.top-link{padding:0 12px;font-size:15px}.logo{font-size:23px}.b1,.b3{display:none}.copy{font-size:16px;padding:0}.vcard{padding-left:20px;padding-right:20px}}
+@media (prefers-reduced-motion:reduce){.bal{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="balloon" viewBox="33 4 34 93"><path d="M65.168 22.946C65.168 8.215 55.664 6.015 50 6.015c-5.665 0-15.167 2.2-15.167 16.931 0 9.904 4.606 22.78 11.328 26.468l-.509 2.09-.033.107a1.607 1.607 0 00.278 1.391c.278.355.695.572 1.16.605l1.611.104c-.095 3.217.037 6.942.376 8.062.243.803.642 1.675 1.065 2.598.711 1.55 1.516 3.308 1.397 4.515-.104 1.049-1.209 2.229-2.277 3.372-1.155 1.235-2.35 2.513-2.701 3.997-.353 1.495.548 3.392 1.42 5.226.473.994.962 2.023 1.065 2.664.379 2.335-.007 9.713-.011 9.787a1.001 1.001 0 00.945 1.052l.054.001a1 1 0 00.998-.947c.017-.312.402-7.667-.011-10.213-.15-.922-.676-2.03-1.234-3.202-.656-1.38-1.472-3.097-1.28-3.908.229-.966 1.238-2.046 2.215-3.09 1.296-1.386 2.636-2.818 2.807-4.541.173-1.746-.753-3.765-1.569-5.546-.394-.858-.766-1.67-.969-2.343-.415-1.37-.397-4.528-.266-7.353l1.932.125.199.018c.512 0 .98-.221 1.281-.607.301-.385.404-.893.279-1.391l-.631-2.525c6.769-3.624 11.416-16.569 11.416-26.516zm-19.15-9.534c-1.761.721-3.004 2.008-3.695 3.825a1.06 1.06 0 01-1.365.613 1.058 1.058 0 01-.613-1.365c.908-2.388 2.547-4.081 4.872-5.032a1.06 1.06 0 01.801 1.959z"/></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></symbol>
+<symbol id="i-chef-hat" viewBox="0 0 24 24"><path d="M10 11v5"/><path d="M14 11v5"/><path d="M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 0 1 7.52 4.034a1.53 1.53 0 0 0 1.367-.547 4 4 0 0 1 6.225 0 1.53 1.53 0 0 0 1.367.547 4 4 0 0 1 2.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 16h12"/></symbol>
+<symbol id="i-disc-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M6 12c0-1.7.7-3.2 1.8-4.2"/><circle cx="12" cy="12" r="2"/><path d="M18 12c0 1.7-.7 3.2-1.8 4.2"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+<symbol id="i-guitar" viewBox="0 0 24 24"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><path d="m6 16 2 2"/><path d="M8.23 9.85A3 3 0 0 1 11 8a5 5 0 0 1 5 5 3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z"/></symbol>
+<symbol id="i-hotel" viewBox="0 0 24 24"><path d="M10 22v-6.57"/><path d="M12 11h.01"/><path d="M12 7h.01"/><path d="M14 15.43V22"/><path d="M15 16a5 5 0 0 0-6 0"/><path d="M16 11h.01"/><path d="M16 7h.01"/><path d="M8 11h.01"/><path d="M8 7h.01"/><rect x="4" y="2" width="16" height="20" rx="2"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-trees" viewBox="0 0 24 24"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></symbol>
+<symbol id="i-castle" viewBox="0 0 24 24"><path d="M10 5V3"/><path d="M14 5V3"/><path d="M15 21v-3a3 3 0 0 0-6 0v3"/><path d="M18 3v8"/><path d="M18 5H6"/><path d="M22 11H2"/><path d="M22 9v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9"/><path d="M6 3v8"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+<symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+</svg>
+
+<header><div class="wrap">
+  <span class="logo"><svg aria-hidden="true"><use href="#balloon"/></svg>Gloushers</span>
+  <a class="top-link" href="#vendors">I'm a vendor</a>
+</div></header>
+
+<main>
+<section class="hero">
+  <svg class="bal b1" aria-hidden="true"><use href="#balloon"/></svg><svg class="bal b2" aria-hidden="true"><use href="#balloon"/></svg><svg class="bal b3" aria-hidden="true"><use href="#balloon"/></svg><svg class="bal b4" aria-hidden="true"><use href="#balloon"/></svg>
+  <div class="wrap">
+    <p class="soon"><i></i>Coming soon, starting in Uganda</p>
+    <h1>Everything for your event, <em>in one place.</em></h1>
+    <p class="lead">Gloushers will connect you directly with <b>venues, caterers, bouncing castles, MCs and 90+ more services</b>. No middleman, no fees.</p>
+    <ul class="kinds" aria-label="Some of the services">
+      <li><span style="--b:#FFE6DD;--f:#A8391F"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg></span>Tents &amp; chairs</li>
+      <li><span style="--b:#FFF2CF;--f:#7D5200"><svg class="ic" aria-hidden="true"><use href="#i-cake"/></svg></span>Cakes</li>
+      <li><span style="--b:#DDF2F4;--f:#1F6F7B"><svg class="ic" aria-hidden="true"><use href="#i-castle"/></svg></span>Bouncing castles</li>
+      <li><span style="--b:#ECE6FB;--f:#5B45C2"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span>Photo &amp; video</li>
+      <li><span style="--b:#DDF5E7;--f:#14723F"><svg class="ic" aria-hidden="true"><use href="#i-utensils"/></svg></span>Food &amp; drinks</li>
+      <li><span style="--b:#F2E7F0;--f:#5D3B58"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>MCs</li>
+      <li><span style="--b:#FFE6DD;--f:#A8391F"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span>DJs &amp; bands</li>
+      <li><span style="--b:#DDF2F4;--f:#1F6F7B"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span>Décor</li>
+      <li><span style="--b:#FFF2CF;--f:#7D5200"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></span>Transport</li>
+    </ul>
+  </div>
+</section>
+
+<section class="what"><div class="wrap">
+  <h2>What is <em>Gloushers?</em></h2>
+  <p>Gloushers is an <b>online marketplace for event services</b>. It connects people planning an event with the service providers who make it happen. Whether it's a child's birthday, an introduction ceremony, a wedding or a company party, you'll find the people you need in one place, compare them, and contact them directly.</p>
+  <p>We don't plan events ourselves. We help you find the right people for yours.</p>
+</div></section>
+
+<section class="inside"><div class="wrap">
+  <h2>Pick a category, find <em>what's inside.</em></h2>
+  <p>Every category opens into smaller ones, so you get straight to what you need.</p>
+  <ul class="trees">
+    <li style="--b:#DDF2F4;--f:#1F6F7B"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-castle"/></svg></span>Kids' Fun</h3>
+      <ul><li><i><svg class="ic" aria-hidden="true"><use href="#i-castle"/></svg></i>Bouncing castles</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></i>Face painting</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg></i>Clowns &amp; magicians</li><li class="more">and more</li></ul></li>
+    <li style="--b:#DDF5E7;--f:#14723F"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-utensils"/></svg></span>Food &amp; Catering</h3>
+      <ul><li><i><svg class="ic" aria-hidden="true"><use href="#i-utensils"/></svg></i>Caterers</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-chef-hat"/></svg></i>Personal chefs</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></i>Barbecue &amp; grill</li><li class="more">and more</li></ul></li>
+    <li style="--b:#FFE6DD;--f:#A8391F"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span>Music</h3>
+      <ul><li><i><svg class="ic" aria-hidden="true"><use href="#i-disc-3"/></svg></i>DJs</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></i>MCs</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-guitar"/></svg></i>Live bands</li><li class="more">and more</li></ul></li>
+    <li style="--b:#ECE6FB;--f:#5B45C2"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg></span>Venues</h3>
+      <ul><li><i><svg class="ic" aria-hidden="true"><use href="#i-hotel"/></svg></i>Hotels &amp; resorts</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-trees"/></svg></i>Gardens</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-building-2"/></svg></i>Halls</li><li class="more">and more</li></ul></li>
+  </ul>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <h2>Find, compare, <em>call.</em></h2>
+  <ol class="steps">
+    <li><span style="--b:#DDF2F4;--f:#1F6F7B"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Find</h3><p>Search for what you need, near you.</p></li>
+    <li><span style="--b:#FFF2CF;--f:#7D5200"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg></span><h3>Compare</h3><p>Look at photos, prices and reviews side by side.</p></li>
+    <li><span style="--b:#FFE6DD;--f:#A8391F"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><h3>Call</h3><p>Call or WhatsApp the vendor yourself.</p></li>
+  </ol>
+</div></section>
+
+<section class="vendors" id="vendors"><div class="wrap"><div class="vcard">
+  <svg class="bal vb" aria-hidden="true"><use href="#balloon"/></svg><svg class="bal vb2" aria-hidden="true"><use href="#balloon"/></svg>
+  <div>
+    <p class="kicker">For vendors</p>
+    <h2>You make events happen. <em>Let people find you.</em></h2>
+    <ul>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free to list, always. From hotels to one-person face painters.</li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Customers call or WhatsApp you directly.</li>
+    </ul>
+    <div class="act">
+      <a class="btn" href="mailto:marketing@gloushers.com?subject=I%27d%20like%20to%20list%20my%20business&amp;body=My%20business%3A%20%0AWhat%20we%20do%3A%20%0AWhere%20we%20are%3A%20%0APhone%20or%20WhatsApp%3A%20"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a>
+      <button class="copy" type="button" id="copy"><span id="address">marketing@gloushers.com</span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
+    </div>
+    <p class="small" id="note" role="status">Tell us your business name, what you do and where you are. We'll write back when you can list it.</p>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <span class="logo"><svg aria-hidden="true"><use href="#balloon"/></svg>Gloushers</span>
+  <p>We connect people planning events with the vendors who make them happen. &copy; 2026 Gloushers</p>
+</div></footer>
+
+<script>
+/* Copies the address, for people whose phone or computer has no email app set up. Everything else works without this. */
+document.getElementById('copy').setAttribute('aria-label', 'marketing@gloushers.com: copy this address');
+document.getElementById('copy').addEventListener('click', async () => {
+  const note = document.getElementById('note');
+  try { await navigator.clipboard.writeText('marketing@gloushers.com'); note.textContent = 'Copied. Paste it into your email.'; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('address')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); note.textContent = 'Press and hold the address to copy it.'; }
+});
+</script>
+</body>
+</html>
