@@ -59,6 +59,10 @@ h1 em{color:var(--teal);font-size:1.08em;white-space:nowrap}
 /* A category, and a few of the ones inside it, hanging from it like a small family tree. */
 .inside{padding:0 0 64px;text-align:center}
 .inside p{max-width:34em;margin:12px auto 26px;font-size:clamp(17.5px,1.8vw,19px);color:var(--muted);text-wrap:balance}
+.kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:820px;margin:0 auto 28px;list-style:none}
+.kinds li{display:inline-flex;align-items:center;gap:8px;padding:8px 15px 8px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:16px;font-weight:500}
+.kinds span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--b);color:var(--f)}
+.kinds .ic{width:17px;height:17px}
 .trees{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;text-align:left}
 .trees>li{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px 22px}
 .trees h3{display:flex;align-items:center;gap:11px;font-size:19px;line-height:1.2;font-weight:700;color:var(--head)}
@@ -115,6 +119,7 @@ footer p{max-width:44em;font-size:16px}
   .vcard{padding:30px 24px 32px;border-radius:28px}
   .vb,.vb2{display:none}
   .btn{width:100%}
+  .kinds li{font-size:15.5px}
   .trees{gap:10px}
   .trees>li{padding:15px 10px 14px 13px;border-radius:20px}
   .trees h3{font-size:17px;gap:9px}
@@ -149,6 +154,11 @@ footer p{max-width:44em;font-size:16px}
 <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></symbol>
+<symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
 </svg>
 
@@ -175,6 +185,17 @@ footer p{max-width:44em;font-size:16px}
 <section class="inside"><div class="wrap">
   <h2>Pick a category, find <em>what's inside.</em></h2>
   <p>Every category opens into smaller ones, so you get straight to what you need.</p>
+  <ul class="kinds" aria-label="Some of the services">
+    <li><span style="--b:#FFE6DD;--f:#A8391F"><svg class="ic" aria-hidden="true"><use href="#i-tent"/></svg></span>Tents &amp; chairs</li>
+    <li><span style="--b:#FFF2CF;--f:#7D5200"><svg class="ic" aria-hidden="true"><use href="#i-cake"/></svg></span>Cakes</li>
+    <li><span style="--b:#DDF2F4;--f:#1F6F7B"><svg class="ic" aria-hidden="true"><use href="#i-castle"/></svg></span>Bouncing castles</li>
+    <li><span style="--b:#ECE6FB;--f:#5B45C2"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></span>Photo &amp; video</li>
+    <li><span style="--b:#DDF5E7;--f:#14723F"><svg class="ic" aria-hidden="true"><use href="#i-utensils"/></svg></span>Food &amp; drinks</li>
+    <li><span style="--b:#F2E7F0;--f:#5D3B58"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>MCs</li>
+    <li><span style="--b:#FFE6DD;--f:#A8391F"><svg class="ic" aria-hidden="true"><use href="#i-music"/></svg></span>DJs &amp; bands</li>
+    <li><span style="--b:#DDF2F4;--f:#1F6F7B"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span>Décor</li>
+    <li><span style="--b:#FFF2CF;--f:#7D5200"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg></span>Transport</li>
+  </ul>
   <ul class="trees">
     <li style="--b:#DDF2F4;--f:#1F6F7B"><h3><span><svg class="ic" aria-hidden="true"><use href="#i-castle"/></svg></span>Kids' Fun</h3>
       <ul><li><i><svg class="ic" aria-hidden="true"><use href="#i-castle"/></svg></i>Bouncing castles</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg></i>Face painting</li><li><i><svg class="ic" aria-hidden="true"><use href="#i-smile"/></svg></i>Clowns &amp; magicians</li><li class="more">and more</li></ul></li>
@@ -209,7 +230,7 @@ footer p{max-width:44em;font-size:16px}
       <a class="btn" href="mailto:marketing@gloushers.com?subject=I%27d%20like%20to%20list%20my%20business&amp;body=My%20business%3A%20%0AWhat%20we%20do%3A%20%0AWhere%20we%20are%3A%20%0APhone%20or%20WhatsApp%3A%20"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Write to us</a>
       <button class="copy" type="button" id="copy"><span id="address">marketing@gloushers.com</span><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
     </div>
-    <p class="small" id="note" role="status">If you have a business, you can list it. Just tell us its name, what you do and where you are.</p>
+    <p class="small" id="note" role="status">Are you an event service provider? List your business for free. Just tell us its name, what you do and where you are.</p>
   </div>
 </div></div></section>
 </main>
